@@ -96,6 +96,10 @@ if [[ ! -f /usr/bin/caddy ]]; then
 		# This is to prevent the LXD UI activating automatically if we ever use this
 		# server as an LXD remote (see "setup-as-remote.sh")
 		sudo snap set lxd ui.enable=false
+	elif type -p incus; then
+		# Incus uses the system QEMU for virtual machines (the LXD snap bundles its own):
+		# the QEMU binary, UEFI firmware, and the SPICE display module.
+		until apt-get install -y qemu-system-x86 ovmf qemu-system-modules-spice; do sleep 1; done
 	fi
 fi
 
