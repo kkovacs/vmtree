@@ -10,6 +10,9 @@ cd "$(dirname "$0")" || exit
 source .env
 source detect.sh
 
+# Container port Caddy auto-forwards to
+FORWARD_PORT="${FORWARD_PORT:-8080}"
+
 # Script's first parameter is ssh pubkey name (username)
 SSHUSER="$1"
 
@@ -109,7 +112,7 @@ if [[ -z "$IMAGE" ]]; then
 fi
 
 # Show info
-printf "Connecting SSHUSER=$SSHUSER VM=$VM IMAGE=$IMAGE DISK=$DISK\n\nThis VM's port 80 is: https://$VM.$DOMAIN/ ( $AUTHUSER / $AUTHPASS )\n\n" >&2
+printf "Connecting SSHUSER=$SSHUSER VM=$VM IMAGE=$IMAGE DISK=$DISK\n\nThis VM's port $FORWARD_PORT is on: https://$VM.$DOMAIN/ ( $AUTHUSER / $AUTHPASS )\n\n" >&2
 
 # Default $TOOL options
 OPTS=("-c" "security.nesting=true" "-c" "linux.kernel_modules=overlay,nf_nat,ip_tables,ip6_tables,netlink_diag,br_netfilter,xt_conntrack,nf_conntrack,ip_vs,vxlan")

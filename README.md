@@ -30,7 +30,7 @@ For the VMs, it uses [LXD/Incus containers](https://canonical.com/lxd) or [QEMU 
 - Works seamlessly with Visual Studio Code's official [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) extension.
 - Uses LXD/Incus containers, which share RAM, CPU and disk space, providing high VM density.
 - There are "personal" and "shared" VMs. (Shared VMs are the ones starting with `demo-`. Personal ones with `username-`.)
-- Port 80 of every VM is automatically exposed over HTTPS, like `https://demo-foo.example.com`. (A pre-configured [Caddy reverse-proxy](https://caddyserver.com/) deals with TLS and forwards HTTP requests to the right VM.)
+- Port 8080 of every VM is automatically exposed over HTTPS, like `https://demo-foo.example.com`. (A pre-configured [Caddy reverse-proxy](https://caddyserver.com/) deals with TLS and forwards HTTP requests to the right VM.)
 - But every subdomain is protected with HTTP password automatically, so forgetful humans don't accidentally expose random stuff to the world. (Can be disabled on a per-VM basis by `sudo touch /nopassword`.)
 - The directory `/persist/` is shared between a user's all personal VMs. (Makes working on multiple VMs easy, even at the same time.)
 - VMs are considered ephemeral: by default all VMs "die" at night, to protect resources from forgetful humans. (Can be disabled on a per-VM basis by `sudo touch /nokill`.)
@@ -81,7 +81,7 @@ The advantages of QEMU VMs is that they have fewer limitations, but the disadvan
 
 ## Basic installation (using a self-signed certificate)
 
-On an Ubuntu 24.04 or 22.04 server with a public IP address, run:
+On an Ubuntu 26.04 or 24.04 server with a public IP address, run:
 
 ```bash
 sudo git clone https://github.com/kkovacs/vmtree.git /vmtree
@@ -97,7 +97,7 @@ This basic setup will use [ip.me](https://ip.me/), [nip.io](https://nip.io/), an
 
 1. Get a domain that you will use for VMTREE. (From now on: `example.com`).
 1. Host the domain on a DNS provider [supported by acme.sh](https://github.com/acmesh-official/acme.sh/wiki/dnsapi). (Needed for the wildcard TLS certificate.)
-1. Get a powerful host server that you will use for VMTREE, running Ubuntu 22.04 or 24.04.
+1. Get a powerful host server that you will use for VMTREE, running Ubuntu 24.04 or 26.04.
 1. Configure DNS so `example.com` and `*.example.com` point to the host server's IP. (Wait until it propagates.)
 1. On your host server, `sudo git clone https://github.com/kkovacs/vmtree.git /vmtree`
 1. Copy your and your teams's SSH public keys (`~/.ssh/id_*.pub` files on their PCs) to `/vmtree/keys/<username>` files.

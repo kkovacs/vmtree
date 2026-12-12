@@ -9,6 +9,11 @@ AUTHPASS="${AUTHPASS:-$RANDOM}"
 # OPTIONAL: an empty disk or partition for LXD storage.
 #ZFS_DISK="/dev/sdb"
 
+# Container port that Caddy auto-proxies HTTPS traffic to.
+# (Used to be 80, but that confuses AI: it always wants to sudo.)
+# Default is 8080, but anything between 1-65535 works (even <1024).
+#FORWARD_PORT=8080
+
 # OPTIONAL, and ONLY with ZFS: Daily auto-snapshots.
 # Enable by uncommenting this and setting expiry.
 #SNAPSHOT_EXPIRY="7d"

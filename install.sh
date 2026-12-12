@@ -45,6 +45,13 @@ fi
 # Configuration
 source .env
 
+# Port on containers that Caddy auto-forwards to.
+FORWARD_PORT="${FORWARD_PORT:-8080}"
+if [[ ! $FORWARD_PORT =~ ^[0-9]+$ ]] || (( FORWARD_PORT < 1 || FORWARD_PORT > 65535 )); then
+	echo "ERROR: FORWARD_PORT must be a number between 1 and 65535! Is: $FORWARD_PORT"
+	exit 1
+fi
+
 # Do we know our domain already? (From the .env file, usually)
 if [[ -z "$DOMAIN" ]]; then
 	echo "ERROR: Please edit and fill out the /vmtree/.env file!"
@@ -283,7 +290,7 @@ fi
 printf "\nSUCCESS! vmtree had been set up!\n"
 cat <<EOF
 
-You can reach VMs' port 80 at: https://my-vmname.$DOMAIN/
+You can reach VMs' port $FORWARD_PORT at: https://my-vmname.$DOMAIN/
 With HTTP username/password: $AUTHUSER / $AUTHPASS
 
 Now put this in your .ssh/config:

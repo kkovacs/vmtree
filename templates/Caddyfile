@@ -17,7 +17,7 @@ $([[ $ACME_DNS != "selfsigned" ]] || echo "#")        tls /etc/caddy/vmtree.crt 
         #reverse_proxy @code to "{re.domain.1}.${LOCALDOMAIN}:1337"
 
         reverse_proxy {
-                to "{http.request.host.labels.$(echo ${DOMAIN//[!.]/} | wc -c)}.${LOCALDOMAIN}:80"
+                to "{http.request.host.labels.$(echo ${DOMAIN//[!.]/} | wc -c)}.${LOCALDOMAIN}:${FORWARD_PORT}"
         }
 }
 ${caddyfile_local:-}
