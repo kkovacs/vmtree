@@ -49,9 +49,9 @@ There are three types of VMs, **differentiated by name**:
 
 | | Personal (`username-xxx`) | Demo (`demo-xxx`) | Other (one-word name) |
 |---|---|---|---|
-| **Created by SSH-ing in?** | ✅ Yes | ✅ Yes | ❌ No, connect-only (create by renaming, e.g. `demo-foo` → `foo`) |
-| **Who can create/connect** | Only `username`'s key | Key in vmtree (shared/team VM) | Keys in both vmtree and in the VM |
-| **SSH keys injected** | Owner's keys only (`keys/<username>`) | All keys (`keys/*`) | None by the script |
+| **Created by SSH-ing in?** | ✅ Yes | ✅ Yes | ❌ No, connect-only |
+| **Who can create/connect** | Only `username` | All keys (`keys/*`) | Keys in the VM |
+| **SSH keys inserted** | Owner's key only (`keys/<username>`) | All keys (`keys/*`) | None by the script |
 | **`/persist/` disk** | `username`'s disk | Shared `demo` disk (if exists) | None by the script |
 | **Nightly fate (no `/nokill`)** | Deleted | Deleted | Untouched entirely |
 | **Nightly fate (with `/nokill`)** | Stopped (powered down) | Keeps running | Untouched entirely |
