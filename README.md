@@ -43,6 +43,19 @@ For the VMs, it uses [LXD/Incus containers](https://canonical.com/lxd) or [QEMU 
 - Personal VMs are protected from other users, but can still be shared if a teammate's SSH key is put in `/home/user/.ssh/authorized_keys` by the VM's owner.
 - You can use it on an Internet-based server or on-prem behind a corporate firewall: it just needs the wildcard DNS settings and a wildcard TLS certificate. (We do use it both ways.)
 
+## Some use cases, tips & tricks
+
+- **Daily work**: Personal VMs are great for daily work. Use `/persist/` to keep files between sessions.
+- **AI-agent sandbox**: Empeheral VMs make great sandboxes. Your AI wants to install random packages to read a PDF? Who cares, it gets auto-deleted.
+- **Multitask**: You can start as many personal VMs as needed. Useful to work on multiple features at once. Your `/persist/` is shared between them, which makes file transfer super easy.
+- **Multiple setups**: You can use `/persist/autoexec.sh` to auto-configure multiple environments based on VM names with `if [[ ${HOSTNAME} == "my-xxx"* ]]; then ...`.
+- **Pair programming**: `demo-xxx` VMs with `tmux` or `screen` are great for shared work (everyone can SSH in).
+- **CI/CD**: Pipelines can create VMs, and finish with `sudo touch /killme` to delete them. Works well for non-dockerized projects.
+- **Customer demos**: `demo-xxx` VMs with `sudo touch /nokill` are great for demo instances that run for days.
+- **Prettier subdomains**: You can `lxd rename ...` `demo-xxx` instances to drop the `demo-` prefix  to have some prettier subdomains for persistent VMs. (A git server, etc...)
+- **Global teams**: A VMTREE server on the Internet makes a great shared workspace for a distributed team, or for working with external people.
+- **On-prem teams**: VMTREE servers on your internal network can make a compliant workspace for corporate citizens.
+
 ## How does it work?
 
 - You install this on an Ubuntu server, and put a small snippet in your `.ssh/config`. (And your team members'.)
