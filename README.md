@@ -43,6 +43,19 @@ For the VMs, it uses [LXD/Incus containers](https://canonical.com/lxd) or [QEMU 
 - Personal VMs are protected from other users, but can still be shared if a teammate's SSH key is put in `/home/user/.ssh/authorized_keys` by the VM's owner.
 - You can use it on an Internet-based server or on-prem behind a corporate firewall: it just needs the wildcard DNS settings and a wildcard TLS certificate. (We do use it both ways.)
 
+## Three VM types
+
+There are three types of VMs, **differentiated by name**:
+
+| | Personal (`username-xxx`) | Demo (`demo-xxx`) | Other (one-word name) |
+|---|---|---|---|
+| **Created by SSH-ing in?** | ✅ Yes | ✅ Yes | ❌ No, connect-only (create by renaming, e.g. `demo-foo` → `foo`) |
+| **Who can create/connect** | Only `username`'s key | Key in vmtree (shared/team VM) | Keys in both vmtree and in the VM |
+| **SSH keys injected** | Owner's keys only (`keys/<username>`) | All keys (`keys/*`) | None by the script |
+| **`/persist/` disk** | `username`'s disk | Shared `demo` disk (if exists) | None by the script |
+| **Nightly fate (no `/nokill`)** | Deleted | Deleted | Untouched entirely |
+| **Nightly fate (with `/nokill`)** | Stopped (powered down) | Keeps running | Untouched entirely |
+
 ## Some use cases, tips & tricks
 
 - **Daily work**: Personal VMs are great for daily work. Use `/persist/` to keep files between sessions.
