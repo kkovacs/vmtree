@@ -43,15 +43,15 @@ For the VMs, it uses [LXD/Incus containers](https://canonical.com/lxd) or [QEMU 
 - Personal VMs are protected from other users, but can still be shared if a teammate's SSH key is put in `/home/user/.ssh/authorized_keys` by the VM's owner.
 - You can use it on an Internet-based server or on-prem behind a corporate firewall: it just needs the wildcard DNS settings and a wildcard TLS certificate. (We do use it both ways.)
 
-## Three VM types
+## Three kinds of VM
 
-There are three types of VMs, **differentiated by name**:
+There are three kinds of VMs, **differentiated only by name**:
 
-| | Personal (`username-xxx`) | Demo (`demo-xxx`) | Other (one-word name) |
+| | Personal (`username-xxx`) | Demo (`demo-xxx`) | One-word name |
 |---|---|---|---|
 | **Created by SSH-ing in?** | ✅ Yes | ✅ Yes | ❌ No, connect-only |
-| **Who can create/connect** | Only `username` | All keys (`keys/*`) | Keys in the VM |
-| **SSH keys inserted** | Owner's key only (`keys/<username>`) | All keys (`keys/*`) | None by the script |
+| **Who can create/connect** | Only `username` | All users | Create by rename |
+| **SSH keys inserted** | `keys/<username>` | All keys (`keys/*`) | You manage it |
 | **`/persist/` disk** | `username`'s disk | Shared `demo` disk (if exists) | None by the script |
 | **Nightly fate (no `/nokill`)** | Deleted | Deleted | Untouched entirely |
 | **Nightly fate (with `/nokill`)** | Stopped (powered down) | Keeps running | Untouched entirely |
