@@ -21,8 +21,8 @@ for VM in $($TOOL list --format csv --columns n); do
 		case "$TOOL" in
 			incus) $TOOL snapshot create "$VM" ;;
 			lxc)   $TOOL snapshot "$VM" ;;
-		esac
-		# Remove file to indicate snapshot has been done
+		esac || { echo "Snapshot of $VM failed, keeping /snapshotme" >&2; continue; }
+		# Remove the marker only on success
 		$TOOL file delete "$VM/snapshotme" 2>/dev/null
 	fi
 done

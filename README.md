@@ -34,7 +34,7 @@ For the VMs, it uses [LXD/Incus containers](https://canonical.com/lxd) or [QEMU 
 - But every subdomain is protected with HTTP password automatically, so forgetful humans don't accidentally expose random stuff to the world. (Can be disabled on a per-VM basis by `sudo touch /nopassword`.)
 - The directory `/persist/` is shared between a user's all personal VMs. (Makes working on multiple VMs easy, even at the same time.)
 - VMs are considered ephemeral: by default all VMs "die" at night, to protect resources from forgetful humans. (Can be disabled on a per-VM basis by `sudo touch /nokill`.)
-- Non-ephemeral VMs are auto-snapshotted each dawn, with 7 days retention (configurable).
+- On ZFS, VMs can be set to auto-snapshot daily, with automatic retention. (Enabled by setting `SNAPSHOT_EXPIRY` in `.env`.)
 - VMs can be snapshotted from the inside: useful in automatic deploy scripts, before upgrades, etc. (Restoring a snapshot needs host server access.)
 - But files in `/persist/` are persistent and survive the nightly killing of VMs. (So it's recommended to keep your work there.)
 - If `/persist/autoexec.sh` (`chmod 755`) exists, it will be run with user permissions right after boot. (For multiple environments, we recommend detecting `$HOSTNAME`.)
